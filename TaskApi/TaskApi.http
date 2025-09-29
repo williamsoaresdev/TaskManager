@@ -1,0 +1,69 @@
+### TaskApi - HTTP Tests
+
+@TaskApi_HostAddress = http://localhost:5255
+
+### 1. Get all tasks
+GET {{TaskApi_HostAddress}}/api/task
+Accept: application/json
+
+###
+
+### 2. Get task by ID
+GET {{TaskApi_HostAddress}}/api/task/1
+Accept: application/json
+
+###
+
+### 3. Create new task
+POST {{TaskApi_HostAddress}}/api/task
+Content-Type: application/json
+
+{
+  "title": "New Test Task",
+  "description": "Test task description",
+  "dueDate": "2025-10-15T10:00:00Z",
+  "status": 0
+}
+
+###
+
+### 4. Update task
+PUT {{TaskApi_HostAddress}}/api/task/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Updated Task",
+  "description": "Updated description",
+  "dueDate": "2025-10-20T15:30:00Z",
+  "status": 2
+}
+
+###
+
+### 5. Delete task
+DELETE {{TaskApi_HostAddress}}/api/task/1
+
+###
+
+### 6. Validation test - empty title
+POST {{TaskApi_HostAddress}}/api/task
+Content-Type: application/json
+
+{
+  "title": "",
+  "description": "Validation test"
+}
+
+###
+
+### 7. Validation test - title too long
+POST {{TaskApi_HostAddress}}/api/task
+Content-Type: application/json
+
+{
+  "title": "This is a very long title that exceeds the 200 character limit allowed to test the system validation and verify if it is working correctly with the character limitation established in the business rules",
+  "description": "Size validation test"
+}
+
+###
